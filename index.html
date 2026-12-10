@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="data/site-data.js"></script>
 <script defer src="app.js"></script>
+<script type="module" src="whitebox-viewer.js"></script>
 </head>
 <body>
 
@@ -20,7 +21,7 @@
     <span class="brand-ver">3.0</span>
   </div>
   <nav aria-label="Main navigation">
-    <a href="#paper">Paper</a><a href="#idea">Idea</a><a href="#cases">Cases</a><a href="#citation">Citation</a>
+    <a href="#paper">Paper</a><a href="#idea">Idea</a><a href="#whitebox">White-Box</a><a href="#cases">Cases</a><a href="#citation">Citation</a>
   </nav>
 </header>
 
@@ -29,13 +30,12 @@
 <!-- ============ hero ============ -->
 <section class="hero" id="overview" aria-label="WorldScape 3.0">
   <h1 class="rise" style="--d:0s">WorldScape <span class="v">3.0</span></h1>
-  <p class="hero-subtitle rise" style="--d:.08s">Reality-Grounded Agentic World Models for Open-Ended Interaction</p>
+  <p class="hero-subtitle rise" style="--d:.08s">Reality-Grounded Agentic World Models<br>for Open-Ended Interaction</p>
   <div class="ring rise" style="--d:.16s" id="ring" tabindex="0" aria-roledescription="carousel" aria-label="Rendered rollouts, three per scene type">
     <div class="ring-stage" id="ring-stage"></div>
     <button class="ring-arrow prev" id="ring-prev" type="button" aria-label="Previous scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
     <button class="ring-arrow next" id="ring-next" type="button" aria-label="Next scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
   </div>
-  <div class="hero-tabs rise" style="--d:.26s" id="hero-tabs" role="tablist" aria-label="Scene type"></div>
 </section>
 
 <!-- ============ paper ============ -->
@@ -43,12 +43,13 @@
   <dl class="paper-info">
     <div>
       <dt>Authors</dt>
-      <dd>Worldscape Team</dd>
+      <dd>WorldScape Team
+        <span class="resource-detail pending">Full author list and affiliations to be added</span></dd>
     </div>
     <div>
       <dt>Paper</dt>
-      <dd><em class="paper-title"><a href="paper.pdf">WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction</a></em>
-        <span class="resource-detail"><a href="paper.pdf" download="worldscape-V3-preview.pdf">Download paper (PDF, 34.4 MB)</a></span></dd>
+      <dd><em>WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction</em>
+        <span class="resource-detail"><a href="https://arxiv.org/abs/2612.15307">arXiv:2612.15307</a></span></dd>
     </div>
     <div>
       <dt>Date</dt>
@@ -119,7 +120,7 @@
       <div class="chapter-title"><h3>Multi-agent extension and structured memory</h3></div>
       <p>One authoritative world on the CPU advances once per tick under a global clock. Each player's GPU lane extracts its own first-person white-box view from the shared snapshot and drives a dedicated streaming renderer.</p>
     </div>
-    <figure class="paper-figure" data-figure="multiagent_pipeline" data-title="From white-box proxies to multi-agent online interaction">
+    <figure class="paper-figure" id="multiagent-pipeline" data-figure="multiagent_pipeline" data-title="From white-box proxies to multi-agent online interaction">
       <figcaption><b>From white-box proxies to real-time multi-agent interaction.</b> A single authoritative world aggregates every player's actions; shared snapshots fan out to parallel GPU lanes, one streaming world model per player.</figcaption>
     </figure>
     <div class="chapter-aside">
@@ -129,6 +130,50 @@
       <figcaption><b>Coarse-to-fine inverted pyramid memory.</b> Left: four tiers from scene context down to instantaneous dynamics. Right: the aligned JSON schema with reference images, instance masks and spatial anchors.</figcaption>
     </figure>
   </article>
+</section>
+
+<!-- ============ whitebox ============ -->
+<section class="whitebox bordered" id="whitebox" aria-label="Interactive White-Box Spaces">
+  <div class="whitebox-heading reveal">
+    <span class="eyebrow">White-Box Spaces</span>
+    <h2>Explore the executable 3D space<br>behind the renders.</h2>
+    <p>Every world begins as a physically grounded white-box Scene IR. Watch the automatic camera tour or take over directly—drag to look around, scroll to zoom, and press WASD to walk through the 3D white-box geometry.</p>
+  </div>
+
+  <div class="wb3d-shell reveal">
+    <div class="wb3d-stage" id="wb3d-stage" tabindex="0" aria-label="Interactive 3D white-box world viewer">
+      <div class="wb3d-canvas-wrap" id="wb3d-canvas-wrap"></div>
+
+      <div class="wb3d-hud-top">
+        <div class="wb3d-pill wb3d-badge">
+          <span class="wb3d-dot" id="wb3d-dot" aria-hidden="true"></span>
+          <span class="wb3d-status" id="wb3d-status">Auto-tour</span>
+          <span class="wb3d-sep" aria-hidden="true">·</span>
+          <strong class="wb3d-title" id="wb3d-title">Curved Canopy Plaza</strong>
+        </div>
+
+        <div class="wb3d-actions">
+          <button class="wb3d-pill wb3d-btn active" id="wb3d-tour" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span class="lbl">Pause tour</span>
+          </button>
+          <button class="wb3d-pill wb3d-btn" id="wb3d-reset" type="button" aria-label="Reset camera view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
+            <span class="lbl">Reset</span>
+          </button>
+          <button class="wb3d-pill wb3d-btn" id="wb3d-fs" type="button" aria-pressed="false" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            <span class="lbl">Fullscreen</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="wb3d-hint">Drag to orbit · Right-drag to pan · Scroll to zoom · WASD to walk</div>
+      <div class="wb3d-loading show" id="wb3d-loading" role="status" aria-live="polite">Loading 3D white-box space…</div>
+    </div>
+
+    <div class="wb3d-switcher" id="wb3d-switcher" role="tablist" aria-label="Select white-box 3D space"></div>
+  </div>
 </section>
 
 <!-- ============ cases ============ -->
@@ -153,17 +198,17 @@
   <div class="bib-wrap">
     <button class="copy-bib" id="copy-bib" type="button" data-done="Copied" data-fail="Select and copy">Copy</button>
 <pre class="bib" id="bibtex">@misc{worldscape2026,
-  title  = {{WorldScape} 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction},
-  author = {Fang, Jianjie and Zhang, Xin and Tang, Peizhi and Zheng, Zhiheng and Wang, Zhaolu and
-            Wang, Ziyou and Qin, Liangwei and Sun, Lizhi and Tang, Rongze and Shi, Yuhao and
-            Xu, Jiacheng and Liu, Xuyuan and Zhang, Honglin and Chen, Hongjin and Su, Haisheng and
-            Gao, Chen and Chen, Xinlei and Wu, Wei and Li, Yong},
+  title  = {WorldScape 3.0: Reality-Grounded Agentic World Models
+            for Open-Ended Interaction},
+  author = {WorldScape Team},
   year   = {2026},
-  month  = dec,
-  date   = {2026-12-10},
-  url    = {https://manifoldai-research.github.io/worldscape-V3-preview/paper.pdf}
+  eprint = {2612.15307},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2612.15307},
+  note   = {Project page: https://serenditipy-ac.github.io/WorldScape/}
 }</pre>
   </div>
+  <p class="note">Provisional citation using the team author name.</p>
 </section>
 
 </main>
@@ -172,6 +217,7 @@
   <a class="brand" href="#">WorldScape 3.0</a>
   <a href="#paper">Paper</a>
   <a href="#idea">Idea</a>
+  <a href="#whitebox">White-Box</a>
   <a href="#cases">Cases</a>
   <a href="#">Back to top ↑</a>
 </footer>
