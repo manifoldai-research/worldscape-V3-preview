@@ -149,6 +149,8 @@ header nav a:hover { color: var(--ink); text-decoration: none; }
 .paper-info dt { text-transform: uppercase; letter-spacing: .09em; font-size: 12.5px; font-weight: 600; color: #64676d; padding-top: 6px; }
 .paper-info dd { font-size: 19px; line-height: 1.75; }
 .authors-list, .affiliation-list, .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.authors-list sup { font-size: .65em; }
+.authors-list + .resource-detail { margin: 8px 0 4px; }
 .affiliation-list, .contact-list { flex-direction: column; gap: 2px; }
 .resource-detail { display: block; font-size: 14.5px; line-height: 1.6; color: var(--ink-4); }
 .pending { color: var(--ink-4); font-style: italic; }
@@ -250,7 +252,7 @@ header nav a:hover { color: var(--ink); text-decoration: none; }
 
 /* ---------- citation + footer ---------- */
 .bib-wrap { position: relative; max-width: 950px; margin: 0 auto; }
-pre.bib { background: var(--soft); border-radius: 12px; padding: 22px 26px; font-size: 13.5px; line-height: 1.7; overflow-x: auto; color: var(--ink-2); margin: 0; }
+pre.bib { background: var(--soft); border-radius: 12px; padding: 22px 26px; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); margin: 0; }
 .copy-bib { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font-size: 13px; padding: 4px 13px; }
 footer { border-top: 1px solid var(--line); padding: 36px max(6%, calc((100vw - 1320px) / 2 + 79px)); display: flex; align-items: center; gap: 36px; font-size: 14.5px; flex-wrap: wrap; }
 footer .brand { margin-right: auto; }
