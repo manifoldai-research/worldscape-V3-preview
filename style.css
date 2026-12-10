@@ -73,8 +73,9 @@ header nav a:hover { color: var(--ink); text-decoration: none; }
 .hero h1 { font-size: clamp(42px, 5.4vw, 88px); letter-spacing: -.045em; }
 .hero h1 .v { color: var(--ink-4); font-weight: 400; letter-spacing: -.03em; }
 .hero-subtitle {
-  font-size: clamp(20px, 2.35vw, 31px); line-height: 1.24; color: #32343a;
-  letter-spacing: -.028em; margin: 14px auto 8px; font-weight: 500; max-width: 23em;
+  font-size: clamp(20px, 2.35vw, 31px); line-height: 1.4; color: #32343a;
+  letter-spacing: -.02em; margin: 14px auto 8px; font-weight: 500;
+  max-width: min(1120px, 90%); text-wrap: balance;
 }
 
 /* page-load entrance */
@@ -144,13 +145,17 @@ header nav a:hover { color: var(--ink); text-decoration: none; }
 
 /* ---------- paper block ---------- */
 .paper { border-top: 1px solid var(--line); padding-top: 56px; }
-.paper-info { max-width: 950px; margin: 0 auto 54px; }
-.paper-info > div { display: grid; grid-template-columns: 158px 1fr; gap: 22px; margin-bottom: 18px; min-height: 27px; }
+.paper-info { max-width: 1160px; margin: 0 auto 54px; }
+.paper-info > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 30px; margin-bottom: 28px; min-height: 27px; }
 .paper-info dt { text-transform: uppercase; letter-spacing: .09em; font-size: 12.5px; font-weight: 600; color: #64676d; padding-top: 6px; }
 .paper-info dd { font-size: 19px; line-height: 1.75; }
 .authors-list, .affiliation-list, .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.authors-list { gap: 10px clamp(22px, 2.6vw, 40px); }
+.authors-list li { white-space: nowrap; }
 .authors-list sup { font-size: .65em; }
-.authors-list + .resource-detail { margin: 8px 0 4px; }
+.authors-list + .resource-detail { margin: 16px 0 6px; }
+.paper-title { display: block; font-size: 1.08em; line-height: 1.55; text-wrap: balance; }
+.paper-title + .resource-detail { margin-top: 8px; }
 .affiliation-list, .contact-list { flex-direction: column; gap: 2px; }
 .resource-detail { display: block; font-size: 14.5px; line-height: 1.6; color: var(--ink-4); }
 .pending { color: var(--ink-4); font-style: italic; }
@@ -251,8 +256,8 @@ header nav a:hover { color: var(--ink); text-decoration: none; }
 .case-dots button.active { background: var(--ink); width: 46px; }
 
 /* ---------- citation + footer ---------- */
-.bib-wrap { position: relative; max-width: 950px; margin: 0 auto; }
-pre.bib { background: var(--soft); border-radius: 12px; padding: 22px 26px; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); margin: 0; }
+.bib-wrap { position: relative; max-width: 1160px; margin: 0 auto; }
+pre.bib { background: var(--soft); border-radius: 12px; padding: 24px clamp(16px, 2.4vw, 32px); font-size: 13.5px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); margin: 0; }
 .copy-bib { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font-size: 13px; padding: 4px 13px; }
 footer { border-top: 1px solid var(--line); padding: 36px max(6%, calc((100vw - 1320px) / 2 + 79px)); display: flex; align-items: center; gap: 36px; font-size: 14.5px; flex-wrap: wrap; }
 footer .brand { margin-right: auto; }
@@ -274,7 +279,7 @@ dialog::backdrop { background: #10121b9c; backdrop-filter: blur(9px); }
   header nav { gap: 22px; }
   .hero { padding-top: 48px; }
   .section { padding: 68px 5%; }
-  .paper-info > div { grid-template-columns: 124px 1fr; gap: 18px; }
+  .paper-info > div { grid-template-columns: 78px minmax(0, 1fr); gap: 22px; }
   .paper-info dd { font-size: 17.5px; }
   .chapter-head, .chapter-aside { grid-template-columns: minmax(0, 1fr); }
   .chapter-aside p { grid-column: 1; }
@@ -304,9 +309,10 @@ dialog::backdrop { background: #10121b9c; backdrop-filter: blur(9px); }
   .section-heading { margin-bottom: 28px; }
   .section-heading p { font-size: 16.5px; margin-top: 16px; }
   .paper-info { margin: 0 0 36px; }
-  .paper-info > div { grid-template-columns: 86px 1fr; gap: 14px; margin-bottom: 14px; }
-  .paper-info dt { font-size: 10px; letter-spacing: .05em; padding-top: 7px; }
+  .paper-info > div { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 24px; }
+  .paper-info dt { font-size: 11px; letter-spacing: .07em; padding-top: 0; }
   .paper-info dd { font-size: 15.5px; line-height: 1.85; }
+  .authors-list { gap: 8px 22px; }
   .abstract h3 { font-size: 24px; }
   .abstract p, .abstract ol { font-size: 15.5px; }
   .paper-figure { margin: 28px 0; }
