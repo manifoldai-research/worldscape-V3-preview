@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WorldScape 3.0: reality-grounded agentic world models that build an executable white-box world from a photo, keep editing it while physics and a causal neural renderer stay live, and stream it above 30 FPS.">
+<meta name="theme-color" content="#ffffff">
+<title>WorldScape 3.0 — Reality-Grounded Agentic World Models for Open-Ended Interaction</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="data/site-data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <a class="brand" href="#">WorldScape</a>
+    <span class="brand-ver">3.0</span>
+  </div>
+  <nav aria-label="Main navigation">
+    <a href="#paper">Paper</a><a href="#idea">Idea</a><a href="#cases">Cases</a><a href="#citation">Citation</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ hero ============ -->
+<section class="hero" id="overview" aria-label="WorldScape 3.0">
+  <h1 class="rise" style="--d:0s">WorldScape <span class="v">3.0</span></h1>
+  <p class="hero-subtitle rise" style="--d:.08s">Reality-Grounded Agentic World Models<br>for Open-Ended Interaction</p>
+  <div class="ring rise" style="--d:.16s" id="ring" tabindex="0" aria-roledescription="carousel" aria-label="Rendered rollouts, three per scene type">
+    <div class="ring-stage" id="ring-stage"></div>
+    <button class="ring-arrow prev" id="ring-prev" type="button" aria-label="Previous scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button class="ring-arrow next" id="ring-next" type="button" aria-label="Next scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  </div>
+  <div class="hero-tabs rise" style="--d:.26s" id="hero-tabs" role="tablist" aria-label="Scene type"></div>
+</section>
+
+<!-- ============ paper ============ -->
+<section class="paper section reveal" id="paper" aria-label="Paper and authors">
+  <dl class="paper-info">
+    <div>
+      <dt>Authors</dt>
+      <dd>WorldScape Team
+        <span class="resource-detail pending">Full author list and affiliations to be added</span></dd>
+    </div>
+    <div>
+      <dt>Paper</dt>
+      <dd><em>WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction</em>
+        <span class="resource-detail pending">arXiv identifier to be added</span></dd>
+    </div>
+    <div>
+      <dt>Date</dt>
+      <dd>December 10, 2026</dd>
+    </div>
+  </dl>
+
+  <figure class="paper-figure" data-figure="architecture" data-title="Architecture of WorldScape 3.0">
+    <figcaption><b>Architecture of WorldScape 3.0.</b> Open-ended multimodal inputs drive an Agentic World Model that constructs, repairs, expands and live-edits a versioned white-box Scene Intermediate Representation. Real-time physics streams canonical geometry, motion prompts and structured memory to a causal neural renderer trained by the multi-source data engine.</figcaption>
+  </figure>
+
+  <div class="abstract">
+    <h3>Abstract</h3>
+    <p>Turning a real-world observation or a user instruction into a persistent interactive world requires unifying spatial structure, physical causality, continuous editing, and real-time photorealistic synthesis around a single evolving state. We introduce <strong>WorldScape 3.0</strong>, a reality-grounded agentic world modeling framework built on an executable, versioned, extensible <em>white-box scene intermediate representation</em>. It offers four core capabilities:</p>
+    <ol>
+      <li><b>Open-ended agentic world construction.</b> From a single photograph, a monocular video, natural language, or any open-ended multimodal specification of an imagined world, the Agentic World Model uses foundation multimodal language models augmented with geometric perception and deterministic verification tools to construct, refine and continuously expand physically grounded 3D worlds as participants explore.</li>
+      <li><b>Live in-process interactive editing.</b> Versioned state updates, guarded natural-language control, on-the-fly structural articulation, embodied manipulation and coherent visual re-anchoring all apply while real-time physics and causal neural streaming stay live.</li>
+      <li><b>Data-aligned real-time neural rendering.</b> Backed by a multi-source data engine uniting automated 3D engine capture, real-world video-to-3D white-box reconstruction, rigorous multimodal filtering and evidence-grounded recaptioning, the geometry-conditioned <em>Render World Model</em> is distilled into a few-step causal streaming renderer with adaptive KV-cache management, delivering real-time photorealistic synthesis exceeding 30 FPS.</li>
+      <li><b>Scalable multi-agent interaction and memory.</b> A centralized authoritative simulation pairs with parallel per-view neural rendering and a hierarchical structured memory that preserves cross-view coherence.</li>
+    </ol>
+    <p>Validated in an end-to-end interactive streaming runtime across open-ended, unbounded-horizon multi-reference rollouts and single-photograph world reconstructions, WorldScape 3.0 lays a practical foundation for interactive entertainment, digital content creation, and embodied AI.</p>
+  </div>
+</section>
+
+<!-- ============ idea ============ -->
+<section class="section bordered reveal idea" id="idea" aria-label="The idea">
+  <div class="section-heading">
+    <span class="eyebrow">The idea</span>
+    <h2>Separate what a world is<br>from what it looks like.</h2>
+    <p>WorldScape 3.0 keeps world structure and visual synthesis apart. An Agentic World Model builds, simulates and edits a white-box Scene IR; a Render World Model turns its geometry into video in real time; a structured memory scales the loop to many participants.</p>
+  </div>
+
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><h3>Agentic World Model and interactive inference</h3></div>
+      <p>The world is a versioned, physically executable white-box Scene IR. From an opening frame and a prompt, Depth Anything 3 and a multimodal planner build a metric scene, a verification harness repairs it, and new regions are added as participants approach the boundary. Structural edits are verified before they take effect while physics and hand control keep running, and the live state drives the renderer asynchronously.</p>
+    </div>
+    <figure class="paper-figure" data-figure="agentic_runtime" data-title="Agentic World Model and interactive inference pipeline">
+      <figcaption><b>Agentic World Model and interactive inference pipeline.</b> (a) Build and expand. (b) Executable world: structural live edits (<i>v</i> → <i>v</i>+1) are separated from real-time physics and hand control (<i>k</i> → <i>k</i>+1). (c) Neural streaming: view-aware references, online prompts and adaptive white-box geometry drive the Render World Model.</figcaption>
+    </figure>
+    <div class="chapter-aside">
+      <p>All assets from our Unreal Engine scenes are brought into one shared library for world construction, so a scene can use the buildings of one environment alongside the vehicles or props of another.</p>
+    </div>
+    <figure class="paper-figure narrow" data-figure="ue_asset_library" data-title="Asset library">
+      <figcaption><b>Asset library.</b> Low-poly white-box building elements, vegetation, vehicles, street furniture and small props.</figcaption>
+    </figure>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><h3>Training the Render World Model</h3></div>
+      <p>A bidirectional renderer turns coarse geometry buffers into an RGB clip. Camera-axis depth and surface normals describe the visible geometry, an episode-initial frame anchors appearance, and a prompt describes the window. Depth and normals share one gated control input, and the model is trained with flow matching across 160 GPUs.</p>
+    </div>
+    <figure class="paper-figure" data-figure="render_training" data-title="Training and sampling with the Render World Model">
+      <figcaption><b>Training and sampling with the Render World Model.</b> Fused depth and normal features enter the DiT with the noisy video latent; reference tokens are prepended and text arrives through cross-attention. The split views on the right pair coarse geometry with the corresponding renders.</figcaption>
+    </figure>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><h3>Real-time causal distillation</h3></div>
+      <p>For interactive streaming, the bidirectional renderer is distilled into a few-step causal model in three stages: causal flow adaptation, causal ODE distillation and distribution-matching refinement. Within-chunk KV reuse, a bounded history and pose-anchored cache refresh keep long rollouts fast and free of ghosting, for real-time synthesis above 30 FPS.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><h3>Multi-agent extension and structured memory</h3></div>
+      <p>One authoritative world on the CPU advances once per tick under a global clock. Each player's GPU lane extracts its own first-person white-box view from the shared snapshot and drives a dedicated streaming renderer.</p>
+    </div>
+    <figure class="paper-figure" data-figure="multiagent_pipeline" data-title="From white-box proxies to multi-agent online interaction">
+      <figcaption><b>From white-box proxies to real-time multi-agent interaction.</b> A single authoritative world aggregates every player's actions; shared snapshots fan out to parallel GPU lanes, one streaming world model per player.</figcaption>
+    </figure>
+    <div class="chapter-aside">
+      <p>Raw visual KV caches are entangled with camera pose, so the lanes share an explicit structured JSON memory instead, organised as a four-tier inverted pyramid: scene, asset, entity and instantaneous view-conditioned dynamics.</p>
+    </div>
+    <figure class="paper-figure" data-figure="memory_pyramid" data-title="Coarse-to-fine structured memory">
+      <figcaption><b>Coarse-to-fine inverted pyramid memory.</b> Left: four tiers from scene context down to instantaneous dynamics. Right: the aligned JSON schema with reference images, instance masks and spatial anchors.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<!-- ============ cases ============ -->
+<section class="cases" id="cases" aria-label="Cases">
+  <div class="cases-heading reveal">
+    <span class="eyebrow">Cases</span>
+    <h2>Rendered from white-box worlds.</h2>
+    <p>Every clip is generated by the Render World Model from white-box depth and normals: engine captures, reconstructed real scenes, open-domain video, and engines it never saw in training.</p>
+  </div>
+
+  <div class="case-viewer reveal" id="case-viewer" tabindex="0" aria-roledescription="carousel" aria-label="Rendered cases">
+    <div class="case-stage" id="case-stage"></div>
+    <button class="case-arrow prev" id="case-prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button class="case-arrow next" id="case-next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  </div>
+  <div class="case-dots" id="case-dots" role="tablist" aria-label="Case page"></div>
+</section>
+
+<!-- ============ citation ============ -->
+<section class="section bordered reveal" id="citation" aria-label="Citation">
+  <div class="section-heading compact"><h2>Citation.</h2></div>
+  <div class="bib-wrap">
+    <button class="copy-bib" id="copy-bib" type="button" data-done="Copied" data-fail="Select and copy">Copy</button>
+<pre class="bib" id="bibtex">@misc{worldscape2026,
+  title  = {WorldScape 3.0: Reality-Grounded Agentic World Models
+            for Open-Ended Interaction},
+  author = {WorldScape Team},
+  year   = {2026},
+  note   = {Project page: https://serenditipy-ac.github.io/WorldScape/}
+}</pre>
+  </div>
+  <p class="note">Placeholder entry — replace the author list and add the arXiv identifier once the preprint is posted.</p>
+</section>
+
+</main>
+
+<footer>
+  <a class="brand" href="#">WorldScape 3.0</a>
+  <a href="#paper">Paper</a>
+  <a href="#idea">Idea</a>
+  <a href="#cases">Cases</a>
+  <a href="#">Back to top ↑</a>
+</footer>
+
+<dialog id="figure-dialog" aria-labelledby="figure-title">
+  <button class="figure-close dialog-close" type="button" aria-label="Close figure">×</button>
+  <h2 id="figure-title"></h2>
+  <img id="figure-full" alt="">
+</dialog>
+
+</body>
+</html>
